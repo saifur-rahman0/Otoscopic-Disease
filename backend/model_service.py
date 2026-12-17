@@ -9,7 +9,9 @@ computes Shannon entropy diagnostic uncertainty, and generates Grad-CAM overlays
 from __future__ import annotations
 
 import base64
+import gc
 import io
+import os
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -305,14 +307,16 @@ class OtoscopicModelService:
             if not ckpt_path.exists():
                 continue
             net = builder(num_classes=len(CLASS_NAMES)).to(self.device)
-            state = torch.load(ckpt_path, map_location=self.device)
+            state = torch.load(ckpt_path, map_location=self.device, weights_only=True)
             net.load_state_dict(state)
+            del state
             for mod in net.modules():
                 if hasattr(mod, "inplace"):
                     mod.inplace = False
             net.eval()
             self.models[key] = net
             self.target_layers[key] = layer_fn(net)
+        gc.collect()
 
         if not self.models:
             raise RuntimeError(

@@ -1,0 +1,14 @@
+# Keep Docker build context lean for Railway deployment
+.git/
+Datasets/
+Figures/
+Notebooks/
+EarCare App/
+utils/
+Models/*.json
+Models/*.npz
+__pycache__/
+*.pyc
+*.ps1
+.vscode/
+.idea/
