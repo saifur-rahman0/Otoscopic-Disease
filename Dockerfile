@@ -7,9 +7,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # Install CPU-only PyTorch & TorchVision first for compact image size
-RUN pip install --no-cache-dir \
-    --index-url https://download.pytorch.org/whl/cpu \
-    torch==2.6.0 torchvision==0.21.0
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    torch==2.6.0+cpu torchvision==0.21.0+cpu
 
 COPY backend/requirements-prod.txt /app/backend/requirements-prod.txt
 RUN pip install --no-cache-dir -r /app/backend/requirements-prod.txt
