@@ -5,6 +5,9 @@ Figures/
 Notebooks/
 EarCare App/
 utils/
+Models/Original_Split/
+Retraining/
+Project Documents/
 Models/*.json
 Models/*.npz
 __pycache__/

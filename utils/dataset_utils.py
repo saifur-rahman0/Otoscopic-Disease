@@ -83,6 +83,10 @@ def create_stratified_splits(
     """
     Splits the dataframe into stratified train, validation, and test sets.
     
+    WARNING: this splits single files at random. The dataset holds rotated and mirrored copies of
+    the same photographs, so copies end up in both training and test sets. Use
+    Retraining/01_grouped_split.py and Retraining/06_install.py for a leak-free split.
+    
     Args:
         df: Metadata DataFrame with 'label' column.
         train_ratio: Fraction of data for training (default 0.70).

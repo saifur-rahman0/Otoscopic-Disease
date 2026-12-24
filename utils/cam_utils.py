@@ -144,19 +144,3 @@ def overlay_gradcam(
     # Blend
     blended = (alpha * heatmap_colored + (1.0 - alpha) * rgb_img).astype(np.uint8)
     return blended
-
-
-def generate_synthetic_cam(shape: Tuple[int, int] = (224, 224), center_bias: float = 0.7) -> np.ndarray:
-    """
-    Generates a realistic Gaussian activation heatmap for testing/demo visualizations.
-    """
-    h, w = shape
-    y, x = np.ogrid[:h, :w]
-    cx = w * (0.45 + np.random.uniform(-0.1, 0.1))
-    cy = h * (0.48 + np.random.uniform(-0.1, 0.1))
-    sigma = min(h, w) * np.random.uniform(0.18, 0.28)
-    
-    dist_sq = (x - cx) ** 2 + (y - cy) ** 2
-    heatmap = np.exp(-dist_sq / (2 * sigma ** 2))
-    heatmap = (heatmap - heatmap.min()) / (heatmap.max() - heatmap.min() + 1e-12)
-    return heatmap

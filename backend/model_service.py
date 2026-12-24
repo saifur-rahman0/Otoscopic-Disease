@@ -378,7 +378,7 @@ class OtoscopicModelService:
                     for i, cls in enumerate(CLASS_NAMES)
                 }
             final_probs = ensemble_probs
-            # DenseNet-121 had lowest ECE (0.0656) and crispest boundary maps
+            # DenseNet-121 has the lowest ECE of the single networks (0.055, leak-free test set)
             cam_model_key = (
                 "densenet"
                 if "densenet" in self.models

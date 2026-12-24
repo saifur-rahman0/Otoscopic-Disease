@@ -17,3 +17,10 @@ env/
 Thumbs.db
 .vscode/
 .idea/
+
+
+Project Documents/
+
+# Large files that the Retraining scripts create again
+Retraining/cache/
+Retraining/checkpoints/
