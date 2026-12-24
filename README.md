@@ -153,7 +153,7 @@ Every notebook is documented with clinical background and formulas, uses the lea
   2. `02_confusion_matrices.png`: Dual confusion matrices on test set.
   3. `03_roc_and_pr_curves.png`: Multi-class ROC and PR curves.
   4. `04_per_class_metrics_bars.png`: Per-class diagnostic metrics matrix.
-  5. `05_gradcam_explainability.png`: Dense feature activation heatmaps highlighting calcification and perforation borders.
+  5. `05_gradcam_explainability.png`: Grad-CAM heatmaps of the last dense block. For Acute Otitis Media they lie on the image corners (see "Known limits").
 
 ---
 
@@ -166,7 +166,7 @@ Every notebook is documented with clinical background and formulas, uses the lea
   4. `04_multi_model_confusion_matrices.png`: Side-by-side normalized confusion matrices across models.
   5. `05_efficiency_vs_accuracy_bubble.png`: Bubble chart showing Inference Latency vs. Macro-F1 vs. Model Parameters.
   6. `06_calibration_curves.png`: Reliability diagrams and Expected Calibration Error (ECE) assessing probability realism.
-  7. `07_hard_cases_error_analysis.png`: Error gallery analyzing challenging borderline images.
+  7. `07_hard_cases_error_analysis.png`: Four different photographs that ResNet-50 or EfficientNet-B0 classified wrongly.
 
 ---
 

@@ -49,12 +49,12 @@ def set_medical_plot_style():
 
 def save_or_show(fig: plt.Figure, save_path: Optional[str] = None):
     """Saves figure to disk if save_path is provided, and renders it."""
+    fig.tight_layout()      # arrange before saving, otherwise labels overlap in the saved file
     if save_path:
         out_dir = Path(save_path).parent
         out_dir.mkdir(parents=True, exist_ok=True)
         fig.savefig(save_path, bbox_inches="tight", dpi=300)
         print(f"[Figure Saved] -> {save_path}")
-    plt.tight_layout()
     plt.show()
     plt.close(fig)
 
